@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Employees for Your Business | Build HQ</title>
+<meta name="description" content="I build AI employees that take the repetitive work off your plate: content, lead follow-up, customer replies, bookings, reports and more. Built around your business. Nothing goes out without your yes.">
+<meta property="og:title" content="Your business grows. Your payroll doesn't.">
+<meta property="og:description" content="Tell me what eats your time. I build AI employees that do it for you. Book a quick call.">
+<meta property="og:image" content="assets/poster.jpg">
+<meta name="theme-color" content="#070b12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<script>
+/* ================================================================
+   SETTINGS: fill these in before running ads. Nothing else to edit.
+   ================================================================ */
+window.FUNNEL_CONFIG = {
+  // Your booking calendar link (Calendly, Google Calendar booking page, TidyCal, GHL...).
+  // Calendly links get your colours and the lead's name + email filled in.
+  BOOKING_URL: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3rwLWOBDudn5wMlN2u5zlWbfRBBXfpcPsHdI4U9fxOH84OGo5D90N0zG80x3koMk8CHcgT74G6?gv=true",
+
+  // Where form answers go. Paste your Google Apps Script web app URL
+  // (see SETUP.md: answers land in a Google Sheet). Leave blank to test.
+  FORM_ENDPOINT: "https://script.google.com/macros/s/AKfycbw5pBnYM-guUkagrZ8it4IyB3Fg3galdUUJmZ1d1tz54lyt9PwNeGfz2vXsR18gzBW3/exec",
+
+  // Your Meta Pixel ID (numbers only). Fires PageView, Lead (form sent)
+  // and Schedule (call booked, Calendly only). Leave blank for none.
+  META_PIXEL_ID: "940309375651227"
+};
+</script>
+
+<style>
+:root{
+  --bg:#070b12; --bg2:#0b111b; --panel:#0f1724; --panel2:#131d2c;
+  --line:rgba(185,242,124,.14); --line2:rgba(240,243,247,.08);
+  --text:#f0f3f7; --muted:#9aa6b8; --dim:#6b778a;
+  --green:#b9f27c; --green2:#7ee05a; --purple:#a98bff; --pink:#ff7ac6; --yellow:#ffd84d; --blue:#5fb3ff; --orange:#ff9d4d;
+  --radius:20px; --max:1180px;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+::selection{background:var(--green);color:#071006}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+
+/* background grid + glow */
+.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 80% -10%,rgba(169,139,255,.16),transparent 60%),
+   radial-gradient(800px 500px at 0% 10%,rgba(185,242,124,.10),transparent 60%),
+   linear-gradient(rgba(240,243,247,.035) 1px,transparent 1px) 0 0/48px 48px,
+   linear-gradient(90deg,rgba(240,243,247,.035) 1px,transparent 1px) 0 0/48px 48px,
+   var(--bg);}
+
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:rgba(185,242,124,.05)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(185,242,124,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(185,242,124,0)}100%{box-shadow:0 0 0 0 rgba(185,242,124,0)}}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+h2{font-size:clamp(34px,5vw,56px)}
+h3{font-size:22px;letter-spacing:-.01em}
+.hl{color:var(--green)}
+.lead{color:var(--muted);font-size:clamp(17px,1.6vw,20px);max-width:620px}
+section{padding:110px 0;position:relative}
+@media(max-width:700px){section{padding:76px 0}}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head h2{margin:18px 0 16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;padding:17px 26px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s ease,box-shadow .2s ease,background .2s}
+.btn-primary{background:var(--green);color:#081005;box-shadow:0 10px 40px -10px rgba(185,242,124,.55),inset 0 -2px 0 rgba(0,0,0,.15)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(185,242,124,.7)}
+.btn-ghost{background:rgba(240,243,247,.06);color:var(--text);border:1px solid var(--line2)}
+.btn-ghost:hover{background:rgba(240,243,247,.1)}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-sm{padding:11px 18px;font-size:15px;border-radius:11px}
+.cta-note{font-size:14px;color:var(--dim);margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}
+.cta-note span::before{content:"✓ ";color:var(--green)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,11,18,.72);border-bottom:1px solid var(--line2)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--green),#4fd18b);display:grid;place-items:center;color:#071006;font-family:var(--display);font-size:15px;letter-spacing:0}
+.brand b{color:var(--green);font-weight:600}
+.nav-links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--text)}
+@media(max-width:860px){.nav-links{display:none}}
+@media(max-width:420px){.brand b{display:none}}
+
+/* hero */
+.hero{padding:64px 0 90px;overflow-x:clip}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;grid-template-areas:"head phone" "body phone";column-gap:56px;align-items:center}
+.hero-head{grid-area:head;align-self:end}.hero-body{grid-area:body;align-self:start}.phone-stage{grid-area:phone}
+.hero h1{font-size:clamp(44px,6.4vw,84px);margin:22px 0 22px}
+.hero h1 .strike{position:relative;color:var(--muted)}
+.hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:6px;background:var(--pink);border-radius:4px;transform:rotate(-3deg)}
+.hero .lead{margin-bottom:34px}
+.hero-sub{font-size:clamp(20px,2.2vw,28px);font-weight:600;color:var(--text);margin:0 0 6px;line-height:1.3}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.platforms{display:flex;align-items:center;gap:12px;margin-top:40px;flex-wrap:wrap}
+.platforms .mono{color:var(--dim);font-size:11px;margin-right:4px}
+.pf{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line2);font-size:14px;font-weight:600}
+.pf svg{width:16px;height:16px}
+
+.phone-stage{position:relative;justify-self:center;width:100%;max-width:380px}
+.phone{position:relative;border-radius:38px;padding:10px;background:linear-gradient(160deg,#2a3446,#0c121c 40%,#1b2433);box-shadow:0 40px 120px -30px rgba(169,139,255,.45),0 0 0 1px rgba(255,255,255,.06),0 30px 80px -20px rgba(0,0,0,.8)}
+.phone-screen{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:9/16;background:#000}
+.phone-screen video{width:100%;height:100%;object-fit:cover}
+.sound-btn{position:absolute;inset:auto 14px 16px 14px;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:14px;border:0;background:rgba(185,242,124,.95);color:#071006;font-weight:700;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:bob 2.4s ease-in-out infinite}
+.sound-btn .ring{width:30px;height:30px;border-radius:50%;background:#071006;color:var(--green);display:grid;place-items:center;font-size:12px}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.sound-btn.hide{display:none}
+.live-tag{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:99px;background:rgba(7,11,18,.75);backdrop-filter:blur(6px);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--text)}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:rgba(15,23,36,.92);backdrop-filter:blur(10px);border:1px solid var(--line2);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);font-size:14px;white-space:nowrap;animation:float 6s ease-in-out infinite}
+.chip small{display:block;color:var(--dim);font-size:12px}
+.chip .av{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-family:var(--display);color:#071006}
+.chip.c1{left:-92px;top:12%}.chip.c2{right:-84px;top:40%;animation-delay:-2s}.chip.c3{left:-70px;bottom:16%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:1180px){.chip.c1{left:-40px}.chip.c2{right:-36px}.chip.c3{left:-30px}}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"head" "phone" "body";row-gap:30px}
+  .hero{padding-top:28px}
+  .hero h1{margin-bottom:0}
+  .phone-stage{max-width:340px}
+}
+@media(max-width:600px){
+  .chip{font-size:12.5px;padding:8px 10px;gap:8px}.chip .av{width:26px;height:26px;font-size:13px}.chip small{font-size:11px}
+  .chip.c1{left:-8px;top:8%}.chip.c2{right:-8px;top:42%}.chip.c3{left:-8px;bottom:22%}
+  .phone-stage{max-width:300px}
+  .hero-ctas .btn{width:100%}
+}
+
+/* ribbon */
+.ribbon{border-block:1px solid var(--line2);background:var(--bg2);overflow:hidden;padding:18px 0}
+.ribbon-track{display:flex;gap:44px;width:max-content;animation:scroll 34s linear infinite}
+.ribbon-item{display:flex;align-items:center;gap:44px;font-family:var(--display);font-weight:600;font-size:22px;color:var(--muted);white-space:nowrap}
+.ribbon-item i{font-style:normal;color:var(--green)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* problem / compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cmp{border-radius:var(--radius);padding:34px;border:1px solid var(--line2);background:var(--panel)}
+.cmp h3{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.cmp .sub{color:var(--dim);font-size:15px;margin-bottom:24px}
+.cmp ul{list-style:none;display:grid;gap:14px}
+.cmp li{display:flex;gap:14px;align-items:flex-start;font-size:16px}
+.cmp li .ic{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:1px}
+.cmp.old .ic{background:rgba(255,122,198,.12);color:var(--pink)}
+.cmp.new{background:linear-gradient(160deg,rgba(185,242,124,.10),rgba(185,242,124,.02) 50%),var(--panel);border-color:rgba(185,242,124,.35);box-shadow:0 30px 80px -40px rgba(185,242,124,.4)}
+.cmp.new .ic{background:rgba(185,242,124,.15);color:var(--green)}
+.cmp .total{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line2);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cmp .total b{font-family:var(--display);font-size:34px}
+.cmp.old .total b{color:var(--pink)}.cmp.new .total b{color:var(--green)}
+@media(max-width:820px){.compare{grid-template-columns:1fr}.cmp{padding:26px}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.agent{border-radius:var(--radius);background:var(--panel);border:1px solid var(--line2);overflow:hidden;transition:transform .25s,border-color .25s;display:flex;flex-direction:column}
+.agent:hover{transform:translateY(-6px);border-color:var(--c)}
+.agent .shot{aspect-ratio:1/1;overflow:hidden;position:relative;background:#05080d}
+.agent .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.agent:hover .shot img{transform:scale(1.05)}
+.agent .shot::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,var(--panel))}
+.agent .body{padding:20px 22px 24px;flex:1}
+.agent .role{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.agent h3{margin:6px 0 8px;font-size:26px}
+.agent p{color:var(--muted);font-size:15px}
+.status{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13px;font-weight:600;color:var(--c)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.team-note{margin-top:26px;display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:16px;border:1px dashed rgba(255,157,77,.4);background:rgba(255,157,77,.06);color:var(--muted);font-size:15.5px}
+.team-note b{color:var(--text)}
+.team-note .av{flex:none;width:38px;height:38px;border-radius:11px;background:var(--orange);color:#1a0d00;display:grid;place-items:center;font-weight:700;font-family:var(--display)}
+@media(max-width:1000px){.team{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.team{grid-template-columns:1fr}.agent .shot{aspect-ratio:16/11}}
+
+/* automate grid */
+.autos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.auto{padding:26px 22px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line2);transition:transform .25s,border-color .25s}
+.auto:hover{transform:translateY(-5px);border-color:var(--c)}
+.auto .ai{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:18px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.auto h3{font-size:19px;margin-bottom:8px}
+.auto p{color:var(--muted);font-size:15px}
+@media(max-width:1000px){.autos{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.autos{grid-template-columns:1fr}.auto{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:20px}.auto .ai{grid-row:span 2;margin:0}}
+
+/* how it works */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:24px;border-radius:18px;border:1px solid var(--line2);background:var(--panel);transition:border-color .3s,background .3s}
+.step.on{border-color:rgba(185,242,124,.45);background:linear-gradient(90deg,rgba(185,242,124,.08),transparent),var(--panel)}
+.step .n{width:46px;height:46px;border-radius:13px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px;color:var(--green)}
+.step.on .n{background:var(--green);color:#071006}
+.step h3{font-size:20px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:15.5px}
+.how-visual{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 100px -40px rgba(185,242,124,.35)}
+.how-visual img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top}
+.yes-badge{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;background:var(--green);color:#071006;font-weight:700;white-space:nowrap;box-shadow:0 16px 40px -10px rgba(185,242,124,.7)}
+@media(max-width:900px){.how{grid-template-columns:1fr;gap:36px}.how-visual{order:-1}}
+
+/* office */
+.office-main{border-radius:24px;overflow:hidden;border:1px solid var(--line2);position:relative}
+.office-main img{width:100%;aspect-ratio:900/533;object-fit:cover}
+.office-tabs{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.otab{padding:10px 16px;border-radius:11px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);font-size:15px;font-weight:600}
+.otab.on{color:#071006;background:var(--green);border-color:var(--green)}
+.office-cap{position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.office-cap span{padding:9px 14px;border-radius:11px;background:rgba(7,11,18,.85);backdrop-filter:blur(8px);font-size:14.5px}
+
+/* benefits */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tile{grid-column:span 2;border-radius:var(--radius);padding:30px;background:var(--panel);border:1px solid var(--line2);position:relative;overflow:hidden}
+.tile.wide{grid-column:span 3}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;background:rgba(185,242,124,.1);color:var(--green)}
+.tile .ic svg{width:24px;height:24px}
+.tile h3{margin-bottom:10px}
+.tile p{color:var(--muted);font-size:15.5px}
+.tile .big{font-family:var(--display);font-weight:700;font-size:64px;line-height:1;color:var(--green);margin-bottom:12px}
+@media(max-width:960px){.bento{grid-template-columns:1fr 1fr}.tile,.tile.wide{grid-column:span 1}}
+@media(max-width:600px){.bento{grid-template-columns:1fr}}
+
+/* mid CTA band */
+.band{border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:
+ radial-gradient(600px 300px at 100% 0%,rgba(169,139,255,.25),transparent 60%),
+ radial-gradient(500px 300px at 0% 100%,rgba(185,242,124,.18),transparent 60%),var(--panel);border:1px solid var(--line)}
+.band h2{font-size:clamp(30px,4vw,46px)}
+.band p{color:var(--muted);margin-top:12px}
+@media(max-width:800px){.band{grid-template-columns:1fr;padding:34px 24px}.band .btn{width:100%}}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.pstep{padding:28px 24px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line2)}
+.pstep .k{font-family:var(--mono);font-size:12px;color:var(--green);letter-spacing:.14em}
+.pstep h3{margin:12px 0 8px;font-size:20px}
+.pstep p{color:var(--muted);font-size:15px}
+@media(max-width:900px){.process{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.process{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.about-pic{border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;position:relative;
+  background:radial-gradient(70% 55% at 50% 42%,rgba(185,242,124,.22),transparent 70%),radial-gradient(60% 50% at 85% 95%,rgba(169,139,255,.22),transparent 70%),linear-gradient(180deg,var(--panel2),var(--bg2));
+  box-shadow:0 30px 80px -30px rgba(185,242,124,.25)}
+.about-pic::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(80% 70% at 50% 40%,#000,transparent);-webkit-mask-image:radial-gradient(80% 70% at 50% 40%,#000,transparent)}
+.about-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.about p{color:var(--muted);margin-bottom:16px;font-size:17.5px}
+.about p b{color:var(--text)}
+.proof{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.proof a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:11px;background:var(--panel);border:1px solid var(--line2);text-decoration:none;font-size:14.5px;font-weight:600}
+.proof a:hover{border-color:var(--green)}
+.proof svg{width:16px;height:16px}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:32px}.about-pic{max-width:420px;aspect-ratio:1/1}}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{border-radius:16px;background:var(--panel);border:1px solid var(--line2);padding:0 24px}
+.faq details[open]{border-color:var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--display);font-size:26px;color:var(--green);transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding-bottom:22px;font-size:16px}
+
+/* apply / form */
+.apply{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+.apply-side h2{margin:18px 0 18px}
+.apply-side ul{list-style:none;display:grid;gap:14px;margin-top:28px}
+.apply-side li{display:flex;gap:12px;color:var(--muted)}
+.apply-side li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:7px;background:rgba(185,242,124,.14);color:var(--green);display:grid;place-items:center;font-weight:700;font-size:13px;margin-top:2px}
+@media(max-width:900px){.apply{grid-template-columns:1fr;gap:32px}}
+.card{border-radius:24px;background:var(--panel);border:1px solid var(--line);box-shadow:0 40px 100px -40px rgba(185,242,124,.3);overflow:hidden}
+.progress{display:flex;gap:6px;padding:22px 28px 0}
+.progress i{flex:1;height:5px;border-radius:9px;background:var(--panel2);overflow:hidden;position:relative}
+.progress i::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.progress i.done::after{transform:scaleX(1)}
+.card-top{display:flex;justify-content:space-between;padding:14px 28px 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.card-top b{color:var(--green);font-weight:600}
+form{padding:20px 28px 30px}
+.fstep{display:none;animation:in .35s ease}
+.fstep.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.fstep h3{font-size:25px;margin-bottom:6px}
+.fstep .hint{color:var(--dim);font-size:15px;margin-bottom:22px}
+.q{margin-bottom:22px}
+.q > label,.q .qlabel{display:block;font-weight:600;font-size:15px;margin-bottom:10px}
+.q .opt{font-weight:400;color:var(--dim)}
+.opts{display:flex;flex-wrap:wrap;gap:9px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);font-size:15px;cursor:pointer;transition:all .15s;user-select:none}
+.opts span:hover{border-color:rgba(185,242,124,.4)}
+.opts input:checked + span{border-color:var(--green);background:rgba(185,242,124,.12);color:var(--text)}
+.opts input:checked + span::before{content:"✓";color:var(--green);font-weight:700}
+.opts input:focus-visible + span{outline:2px solid var(--green);outline-offset:2px}
+.field{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:inherit;font-size:16px;transition:border-color .15s}
+.field:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(185,242,124,.15)}
+.field::placeholder{color:#556174}
+textarea.field{min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}form{padding:18px 18px 24px}.progress,.card-top{padding-left:18px;padding-right:18px}}
+.err{display:none;color:var(--pink);font-size:14px;margin-top:8px}
+.q.bad .err{display:block}
+.q.bad .field{border-color:var(--pink)}
+.fnav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:8px}
+.fnav .btn-primary{flex:1}
+.back{background:none;border:0;color:var(--muted);padding:12px 6px;font-weight:600}
+.back:hover{color:var(--text)}
+.privacy{font-size:13px;color:var(--dim);margin-top:16px;text-align:center}
+/* booking */
+.booking{padding:26px 28px 30px;display:none}
+.booking.on{display:block;animation:in .4s ease}
+.booked-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.booked-head .tick{flex:none;width:44px;height:44px;border-radius:13px;background:var(--green);color:#071006;display:grid;place-items:center;font-size:22px;font-weight:700}
+.booked-head h3{font-size:24px;margin-bottom:4px}
+.booked-head p{color:var(--muted);font-size:15.5px}
+.cal{border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:var(--bg2)}
+.cal iframe{width:100%;height:700px;border:0;display:block;background:#fff}
+.cal-missing{padding:34px 24px;text-align:center;color:var(--muted);font-size:15px}
+.cal-missing code{font-family:var(--mono);color:var(--yellow);font-size:13px}
+.cal-open{margin-top:14px;text-align:center;font-size:14.5px;color:var(--dim)}
+.cal-open a{color:var(--green)}
+.confirmed{display:none;text-align:center;padding:40px 10px}
+.confirmed.on{display:block}
+.confirmed .big{font-size:52px;margin-bottom:10px}
+@media(max-width:560px){.booking{padding:20px 16px 24px}.cal iframe{height:760px}}
+
+/* final */
+.final{text-align:center;padding:120px 0 140px}
+.final h2{font-size:clamp(40px,6vw,76px);max-width:900px;margin:22px auto 22px}
+.final .lead{margin:0 auto 36px}
+footer{border-top:1px solid var(--line2);padding:36px 0 110px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* sticky mobile CTA */
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transform:translateY(140%);transition:transform .35s ease}
+.sticky.show{transform:none}
+.sticky .btn{width:100%;box-shadow:0 18px 40px -8px rgba(0,0,0,.7),0 10px 40px -10px rgba(185,242,124,.6)}
+@media(max-width:860px){.sticky{display:block}}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="brand-mark">B</span>Build HQ <b>· AI Automation</b></a>
+    <nav class="nav-links">
+      <a href="#automate">What I automate</a><a href="#team">Example</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+    </nav>
+    <a href="#apply" class="btn btn-primary btn-sm" data-cta="nav">Book a call</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-head">
+      <span class="eyebrow"><span class="dot"></span>Done-for-you AI automation</span>
+      <h1>Your business grows.<br><span class="hl">Your payroll doesn't.</span></h1>
+      <p class="hero-sub">Your AI team works <b class="hl">24/7</b> <span style="white-space:nowrap">without a salary.</span></p>
+    </div>
+    <div class="hero-body">
+      <p class="lead">Tell me what eats your time. I build AI employees that <b style="color:var(--text)">do the repetitive work in your business</b>: content, lead follow-up, customer replies, bookings, reports and more. Built around how you work, and nothing goes out without your yes.</p>
+      <div class="hero-ctas">
+        <a href="#apply" class="btn btn-primary" data-cta="hero">See what I can automate <span class="arr">→</span></a>
+        <button class="btn btn-ghost" id="watchBtn" type="button">▶ Watch an AI team at work</button>
+      </div>
+      <div class="cta-note"><span>Free automation call</span><span>Any type of business</span><span>You stay in control</span></div>
+      <div class="platforms">
+        <span class="mono">Works with</span>
+        <span class="pf">Facebook</span><span class="pf">Instagram</span><span class="pf">Messenger</span><span class="pf">Gmail</span><span class="pf">Google Sheets</span><span class="pf">TikTok</span><span class="pf">YouTube</span><span class="pf">+ your tools</span>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone">
+        <div class="phone-screen">
+          <video id="heroVideo" src="assets/ai-team.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <span class="live-tag"><span class="dot"></span>EXAMPLE · A REAL AI TEAM</span>
+          <button class="sound-btn" id="soundBtn" type="button"><span class="ring">▶</span>Tap to watch with sound</button>
+        </div>
+      </div>
+      <div class="chip c1"><span class="av" style="background:var(--purple)">✉</span><div>New lead · replied<small>Draft ready for you ✓</small></div></div>
+      <div class="chip c2"><span class="av" style="background:var(--green)">▶</span><div>Content · done<small>Edited + captioned ✓</small></div></div>
+      <div class="chip c3"><span class="av" style="background:var(--yellow)">✓</span><div>Ads report · ready<small>Waiting for your yes</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    <div class="ribbon-item">Content <i>✦</i> Lead follow-up <i>✦</i> Customer replies <i>✦</i> Booking reminders <i>✦</i> Ad reports <i>✦</i> Reviews + referrals <i>✦</i> Admin + data entry <i>✦</i></div>
+    <div class="ribbon-item">Content <i>✦</i> Lead follow-up <i>✦</i> Customer replies <i>✦</i> Booking reminders <i>✦</i> Ad reports <i>✦</i> Reviews + referrals <i>✦</i> Admin + data entry <i>✦</i></div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">The problem</span>
+      <h2>Your business runs on busywork.<br><span style="color:var(--muted)">It doesn't have to be yours.</span></h2>
+      <p class="lead">Replying to inquiries, following up leads, posting content, sending reminders, updating spreadsheets, checking ad results. It all has to get done. Normally that means more hires, or it's you, late at night.</p>
+    </div>
+    <div class="compare">
+      <div class="cmp old rv">
+        <h3>The usual way</h3>
+        <div class="sub">Hire a team, or do it all yourself</div>
+        <ul>
+          <li><span class="ic">✕</span>Hire more staff for every new task, or do it all yourself</li>
+          <li><span class="ic">✕</span>Hiring, training, and starting over when someone leaves after three months</li>
+          <li><span class="ic">✕</span>Leads wait hours for a reply, follow-ups get forgotten</li>
+          <li><span class="ic">✕</span>On your busiest days, the important small stuff slips</li>
+        </ul>
+        <div class="total"><span>Every month</span><b>More salaries</b></div>
+      </div>
+      <div class="cmp new rv">
+        <h3><span class="dot"></span>Your AI team</h3>
+        <div class="sub">Built for your business, around how you work</div>
+        <ul>
+          <li><span class="ic">✓</span>AI employees for the exact tasks your business repeats every day</li>
+          <li><span class="ic">✓</span>No hiring, no training, no one quitting, no one calling in sick</li>
+          <li><span class="ic">✓</span>Hours of work become a few minutes of approving</li>
+          <li><span class="ic">✓</span>The work keeps getting done, even on your busiest days</li>
+        </ul>
+        <div class="total"><span>Every month</span><b>0 salary</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATE -->
+<section id="automate" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">What I can automate for you</span>
+      <h2>If you do it every week,<br><span class="hl">an AI employee can do it.</span></h2>
+      <p class="lead">Every business is different. On our call we find the tasks eating your time, and I build AI employees for those. Here's what businesses usually start with:</p>
+    </div>
+    <div class="autos">
+      <div class="auto rv" style="--c:var(--purple)"><div class="ai">▶</div><h3>Content creation</h3><p>Edits your videos, writes captions and hashtags, makes thumbnails, schedules and posts.</p></div>
+      <div class="auto rv" style="--c:var(--green)"><div class="ai">✉</div><h3>Lead follow-up</h3><p>Replies to new inquiries fast and follows up leads who went quiet, so no one slips through.</p></div>
+      <div class="auto rv" style="--c:var(--blue)"><div class="ai">💬</div><h3>Customer replies</h3><p>Drafts answers to common questions on Messenger and email, in your tone.</p></div>
+      <div class="auto rv" style="--c:var(--yellow)"><div class="ai">📅</div><h3>Bookings + reminders</h3><p>Sends appointment confirmations and reminders so fewer people miss their slot.</p></div>
+      <div class="auto rv" style="--c:var(--orange)"><div class="ai">📈</div><h3>Meta ads reports</h3><p>Checks your ad results daily and tells you in plain words what's working and what isn't.</p></div>
+      <div class="auto rv" style="--c:var(--pink)"><div class="ai">★</div><h3>Reviews + referrals</h3><p>Asks happy customers for reviews and referrals at the right time.</p></div>
+      <div class="auto rv" style="--c:var(--green)"><div class="ai">▦</div><h3>Admin + data entry</h3><p>Updates spreadsheets, tracks orders and clients, and sends you a daily summary.</p></div>
+      <div class="auto rv" style="--c:var(--purple)"><div class="ai">?</div><h3>Your own process</h3><p>Got a task that's unique to your business? Tell me about it. That's the point.</p></div>
+    </div>
+    <div style="margin-top:36px" class="rv"><a href="#apply" class="btn btn-primary" data-cta="automate">Find out what I can automate for you <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- TEAM (example) -->
+<section id="team" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Example: an AI content team</span>
+      <h2>See it working.</h2>
+      <p class="lead">One team I built: four AI employees that turn one raw video into posts on four platforms. Each has one job, and they pass the work to each other on their own. Your AI employees get built around your tasks the same way.</p>
+    </div>
+    <div class="team">
+      <article class="agent rv" style="--c:var(--purple)">
+        <div class="shot"><img src="assets/team-jason.jpg" alt="Jason, the AI video editor, at work" loading="lazy"></div>
+        <div class="body"><div class="role">Video editor</div><h3>Jason</h3><p>Cuts your raw video, adds on-screen captions and hands you a clean final cut.</p><span class="status">Working</span></div>
+      </article>
+      <article class="agent rv" style="--c:var(--green)">
+        <div class="shot"><img src="assets/team-maria.jpg" alt="Maria, the AI caption writer, at work" loading="lazy"></div>
+        <div class="body"><div class="role">Captions + hashtags</div><h3>Maria</h3><p>Writes your captions and hashtags for Facebook, Instagram, TikTok and YouTube, in your voice.</p><span class="status">Working</span></div>
+      </article>
+      <article class="agent rv" style="--c:var(--pink)">
+        <div class="shot"><img src="assets/team-tom.jpg" alt="Tom, the AI thumbnail maker, with three cover options" loading="lazy"></div>
+        <div class="body"><div class="role">Thumbnails</div><h3>Tom</h3><p>Makes three thumbnail options for every video. You pick the one you like.</p><span class="status">Working</span></div>
+      </article>
+      <article class="agent rv" style="--c:var(--yellow)">
+        <div class="shot"><img src="assets/team-shey.jpg" alt="Shey, the AI scheduler, with posting times" loading="lazy"></div>
+        <div class="body"><div class="role">Schedules + posts</div><h3>Shey</h3><p>Picks good times and posts everything across all four platforms, after your yes.</p><span class="status">Waiting for you</span></div>
+      </article>
+    </div>
+    <div class="team-note rv"><span class="av">C</span><div><b>Plus a Chief of Staff</b> that runs the whole team. You talk to one place; it plans the work, hands it out and checks it.</div></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap how">
+    <div>
+      <div class="sec-head rv" style="margin-bottom:36px">
+        <span class="eyebrow">How it works</span>
+        <h2>You approve.<br><span class="hl">They do the rest.</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step on rv"><span class="n">1</span><div><h3>We find the busywork</h3><p>On a free call we list the tasks that eat your time and pick what to automate first.</p></div></div>
+        <div class="step rv"><span class="n">2</span><div><h3>I build your AI employees</h3><p>Set up for your business, your tools and the way you talk. Tested before you use it.</p></div></div>
+        <div class="step rv"><span class="n">3</span><div><h3>They work, you say yes</h3><p>They do the work every day. Anything sent or posted waits for your Approve first.</p></div></div>
+      </div>
+    </div>
+    <div class="how-visual rv">
+      <img src="assets/team-approve.jpg" alt="The approval screen: posts wait for a yes before going live" loading="lazy">
+      <div class="yes-badge">✓ Your only job: say yes</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">What it means for your business</span>
+      <h2>More content.<br>Less of <span class="hl">your</span> time.</h2>
+    </div>
+    <div class="bento">
+      <div class="tile wide rv"><div class="big">0</div><h3>Salaries</h3><p>No extra staff on payroll for repetitive tasks. No hiring, no training, no one leaving after three months.</p></div>
+      <div class="tile wide rv"><div class="big">Minutes</div><h3>Not hours</h3><p>What used to eat up hours every week becomes a few minutes of checking and approving. You get your time back for the work only you can do.</p></div>
+      <div class="tile rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>Never forgets</h3><p>Follow-ups, reminders and posts keep happening, even on your busiest days.</p></div>
+      <div class="tile rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l5-6 4 3 8-10"/><path d="M15 7h5v5"/></svg></div><h3>Works with your Meta ads</h3><p>Faster lead replies and steady content make your ad money work harder. Ads are my day job.</p></div>
+      <div class="tile rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>You stay in control</h3><p>Anything sent or posted waits for your approval. Your logins stay with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MID CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band rv">
+      <div><h2>You run the business.<br><span class="hl">Your AI team handles the rest.</span></h2><p>Tell me what you want off your plate, then pick a time for a call with me.</p></div>
+      <a href="#apply" class="btn btn-primary" data-cta="band">Book my free call <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Working with me</span>
+      <h2>From call to running team.</h2>
+    </div>
+    <div class="process">
+      <div class="pstep rv"><div class="k">01 · Call</div><h3>We talk</h3><p>A quick call about your business and where your time goes.</p></div>
+      <div class="pstep rv"><div class="k">02 · Plan</div><h3>I map what to automate</h3><p>Which tasks to hand off first, and the AI employees to do them.</p></div>
+      <div class="pstep rv"><div class="k">03 · Build</div><h3>I set it all up</h3><p>Your AI employees, your brand, your tools, connected and tested.</p></div>
+      <div class="pstep rv"><div class="k">04 · Run</div><h3>You approve, it runs</h3><p>I show you how it works. Want me to manage it for you too? That's an option.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap about">
+    <div class="about-pic rv"><img src="assets/glenn.png" alt="Glenn, founder of Build HQ" loading="lazy"></div>
+    <div class="rv">
+      <span class="eyebrow">Who's behind this</span>
+      <h2 style="margin:18px 0 22px">Hey, I'm Glenn.</h2>
+      <p>I run Meta ads and I build AI automation for businesses. <b>I use AI employees in my own business every day</b>, so I build what actually works, not theory.</p>
+      <p>You don't take yourself out of it. Nothing goes out without your approval. <b>You just stop doing the busywork.</b> Tell me what your business repeats every week, and I'll show you what can run on its own.</p>
+      <div class="proof">
+        <a href="https://youtube.com/shorts/OfCEE-JQB38" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 8.7v6.6l5.6-3.3z" fill="#fff"/></svg>Posted by my AI team</a>
+        <a href="https://www.instagram.com/grow_withglenn/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/></svg>@grow_withglenn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head rv" style="text-align:center;margin-left:auto;margin-right:auto">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>What can you automate in my business?</summary><p>Most repetitive work: content, lead follow-up, customer replies, booking reminders, ad reports, reviews and referrals, spreadsheets and daily summaries. If you do it the same way every week, it can usually be automated. We go through your list on the call.</p></details>
+      <details class="rv"><summary>My business is different. Will this work for me?</summary><p>That's why it's built for you, not off the shelf. Clinics, shops, restaurants, coaches, service businesses: the tasks change, the idea is the same.</p></details>
+      <details class="rv"><summary>Do I need to be good with tech?</summary><p>No. I build and set everything up. Your part is checking the work and saying yes. I'll walk you through it.</p></details>
+      <details class="rv"><summary>Will it send things without asking me?</summary><p>No. Anything that goes to a customer or goes public waits for your approval. You can edit it first.</p></details>
+      <details class="rv"><summary>Which tools does it work with?</summary><p>Facebook, Instagram, Messenger, TikTok, YouTube, Gmail, Google Sheets and more. Tell me what you use and I'll tell you what's possible.</p></details>
+      
+      <details class="rv"><summary>What does it cost?</summary><p>It depends on what you want automated and whether you want me to manage it for you. We'll go over it on the call, with no pressure. Either way, it costs less than hiring for the same work.</p></details>
+      <details class="rv"><summary>Is my account safe?</summary><p>Your team runs on your own setup. Your passwords and logins stay with you. They're never written into the team's files.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section id="apply">
+  <div class="wrap apply">
+    <div class="apply-side rv">
+      <span class="eyebrow"><span class="dot"></span>2 quick steps</span>
+      <h2>Let's find what<br><span class="hl">you can automate.</span></h2>
+      <p class="lead">Answer a few questions so I come to our call with ideas for your business. Then pick a time that works for you.</p>
+      <ul>
+        <li>About 60 seconds to fill out</li>
+        <li>Free call with me, no pressure</li>
+        <li>You'll leave knowing exactly what can be automated in your business</li>
+      </ul>
+    </div>
+
+    <div class="card rv" id="formCard">
+      <div class="progress" aria-hidden="true"><i class="done"></i><i></i><i></i><i></i></div>
+      <div class="card-top"><span id="stepLabel">Step 1 of 4</span><b id="stepName">What to automate</b></div>
+
+      <form id="leadForm" novalidate>
+        <!-- step 1 -->
+        <div class="fstep on" data-step="1" data-name="What to automate">
+          <h3>What do you want to automate?</h3>
+          <p class="hint">Pick all that apply.</p>
+          <div class="q" data-req="check" data-group="help">
+            <div class="opts">
+              <label><input type="checkbox" name="help" value="Content creation + posting"><span>Content + posting</span></label>
+              <label><input type="checkbox" name="help" value="Lead follow-up"><span>Lead follow-up</span></label>
+              <label><input type="checkbox" name="help" value="Customer replies"><span>Customer replies</span></label>
+              <label><input type="checkbox" name="help" value="Bookings + reminders"><span>Bookings + reminders</span></label>
+              <label><input type="checkbox" name="help" value="Meta ads reports"><span>Meta ads reports</span></label>
+              <label><input type="checkbox" name="help" value="Reviews + referrals"><span>Reviews + referrals</span></label>
+              <label><input type="checkbox" name="help" value="Admin + data entry"><span>Admin + data entry</span></label>
+              <label><input type="checkbox" name="help" value="Not sure, help me find it"><span>Not sure, help me find it</span></label>
+            </div>
+            <div class="err">Pick at least one.</div>
+          </div>
+          <div class="q" data-req="radio" data-group="hours">
+            <span class="qlabel">How many hours a week go to repetitive tasks?</span>
+            <div class="opts">
+              <label><input type="radio" name="hours" value="Under 5"><span>Under 5</span></label>
+              <label><input type="radio" name="hours" value="5-10"><span>5–10</span></label>
+              <label><input type="radio" name="hours" value="10-20"><span>10–20</span></label>
+              <label><input type="radio" name="hours" value="20+"><span>20+</span></label>
+            </div>
+            <div class="err">Pick one.</div>
+          </div>
+          <div class="fnav"><button type="button" class="btn btn-primary" data-next>Next <span class="arr">→</span></button></div>
+        </div>
+
+        <!-- step 2 -->
+        <div class="fstep" data-step="2" data-name="Your business">
+          <h3>Tell me about your business</h3>
+          <p class="hint">So I can come to the call prepared.</p>
+          <div class="q" data-req="text">
+            <label for="business">What kind of business do you run?</label>
+            <input class="field" id="business" name="business" placeholder="e.g. Clinic, restaurant, online shop, tax services, coaching">
+            <div class="err">Tell me a little about it.</div>
+          </div>
+          <div class="q" data-req="radio" data-group="team">
+            <span class="qlabel">How big is your team?</span>
+            <div class="opts">
+              <label><input type="radio" name="team" value="Just me"><span>Just me</span></label>
+              <label><input type="radio" name="team" value="2-5"><span>2–5</span></label>
+              <label><input type="radio" name="team" value="6-20"><span>6–20</span></label>
+              <label><input type="radio" name="team" value="20+"><span>20+</span></label>
+            </div>
+            <div class="err">Pick one.</div>
+          </div>
+          <div class="q">
+            <label for="pain">Which task do you wish you never had to do again? <span class="opt">(optional)</span></label>
+            <textarea class="field" id="pain" name="pain" placeholder="e.g. Replying to the same questions, following up leads, making reports, posting content..."></textarea>
+          </div>
+          <div class="fnav"><button type="button" class="back" data-back>← Back</button><button type="button" class="btn btn-primary" data-next>Next <span class="arr">→</span></button></div>
+        </div>
+
+        <!-- step 3 -->
+        <div class="fstep" data-step="3" data-name="Your details">
+          <h3>Where can I reach you?</h3>
+          <p class="hint">Last step before you pick a time.</p>
+          <div class="row2">
+            <div class="q" data-req="text"><label for="name">Full name</label><input class="field" id="name" name="name" autocomplete="name" placeholder="Your name"><div class="err">Please add your name.</div></div>
+            <div class="q" data-req="email"><label for="email">Email</label><input class="field" id="email" name="email" type="email" autocomplete="email" placeholder="you@business.com"><div class="err">Please add a valid email.</div></div>
+          </div>
+          <div class="row2">
+            <div class="q" data-req="text"><label for="phone">Phone / WhatsApp</label><input class="field" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+63 ..."><div class="err">Please add a number.</div></div>
+            <div class="q"><label for="link">Website or Facebook page <span class="opt">(optional)</span></label><input class="field" id="link" name="link" placeholder="facebook.com/yourpage"></div>
+          </div>
+          <div class="q" data-req="radio" data-group="ready">
+            <span class="qlabel">If it's a good fit, are you ready to invest in getting this set up?</span>
+            <div class="opts">
+              <label><input type="radio" name="ready" value="Yes, ready to start"><span>Yes, ready to start</span></label>
+              <label><input type="radio" name="ready" value="Yes, in the next 1-3 months"><span>In the next 1–3 months</span></label>
+              <label><input type="radio" name="ready" value="Just exploring"><span>Just exploring</span></label>
+            </div>
+            <div class="err">Pick one.</div>
+          </div>
+          <input type="text" name="company_website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <div class="fnav"><button type="button" class="back" data-back>← Back</button><button type="submit" class="btn btn-primary" id="submitBtn">Continue to booking <span class="arr">→</span></button></div>
+          <p class="privacy">🔒 Your answers are only used to prepare for our call. No spam. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+        </div>
+      </form>
+
+      <!-- step 4: booking -->
+      <div class="booking" id="booking">
+        <div class="booked-head"><span class="tick">✓</span><div><h3 id="bookHi">Got it! Last step: pick a time.</h3><p>Choose a slot for your call with me. Your spot isn't saved until you book.</p></div></div>
+        <div class="cal" id="calBox"></div>
+        <p class="cal-open" id="calOpen"></p>
+      </div>
+      <div class="confirmed" id="confirmed">
+        <div class="big">🎉</div>
+        <h3 style="font-size:28px;margin-bottom:8px">You're booked!</h3>
+        <p style="color:var(--muted)">Check your email for the details. Talk soon!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow">Your move</span>
+    <h2>Stop doing the busywork.<br><span class="hl">Start saying yes.</span></h2>
+    <p class="lead">Your AI employees handle the repetitive work. You run the business.</p>
+    <a href="#apply" class="btn btn-primary" data-cta="final">See what I can automate <span class="arr">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> Build HQ · AI Automation</span><span>Your answers are private and only used to contact you about your call. <a href="privacy.html">Privacy Policy</a></span></div>
+</footer>
+
+<div class="sticky" id="sticky"><a href="#apply" class="btn btn-primary" data-cta="sticky">Book my free call <span class="arr">→</span></a></div>
+
+<script>
+(function(){
+  var C = window.FUNNEL_CONFIG || {};
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
+
+  /* ---- Meta Pixel (only if an ID is set) ---- */
+  if (C.META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', C.META_PIXEL_ID); fbq('track','PageView');
+  }
+  function track(ev,data){ if (window.fbq) fbq('track', ev, data||{}); }
+
+  /* ---- UTM / ad tracking captured from the ad link ---- */
+  var params = new URLSearchParams(location.search), utm = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){ if(params.get(k)) utm[k]=params.get(k); });
+
+  /* ---- hero video: tap for sound ---- */
+  var vid = document.getElementById('heroVideo'), sb = document.getElementById('soundBtn');
+  function playWithSound(){
+    vid.currentTime = 0; vid.muted = false; vid.loop = false; vid.controls = true;
+    var p = vid.play(); if (p && p.catch) p.catch(function(){});
+    sb.classList.add('hide'); track('ViewContent',{content_name:'AI team video'});
+  }
+  sb.addEventListener('click', playWithSound);
+  document.getElementById('watchBtn').addEventListener('click', function(){
+    document.querySelector('.phone-stage').scrollIntoView({behavior:'smooth',block:'center'}); playWithSound();
+  });
+
+  /* ---- CTA buttons focus the form ---- */
+  document.querySelectorAll('[data-cta]').forEach(function(a){
+    a.addEventListener('click', function(){ setTimeout(function(){ var f=document.querySelector('.fstep.on input, .fstep.on textarea'); if(f && window.innerWidth>860) f.focus({preventScroll:true}); }, 600); });
+  });
+
+  /* ---- sticky mobile CTA ---- */
+  var sticky = document.getElementById('sticky'), apply = document.getElementById('apply'), applyVisible=false;
+  new IntersectionObserver(function(e){ applyVisible = e[0].isIntersecting; upd(); },{threshold:0.05}).observe(apply);
+  function upd(){ sticky.classList.toggle('show', window.scrollY > 600 && !applyVisible); }
+  window.addEventListener('scroll', upd, {passive:true});
+
+  /* ---- reveal on scroll ---- */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  /* ---- how-it-works steps light up in turn ---- */
+  var steps = document.querySelectorAll('.step'), si=0;
+  setInterval(function(){ steps.forEach(function(s){s.classList.remove('on')}); si=(si+1)%steps.length; steps[si].classList.add('on'); }, 2600);
+
+  /* ---- office tabs ---- */
+  var oimg=document.getElementById('officeImg'), ocap=document.getElementById('officeCap'); if(oimg)
+  document.querySelectorAll('.otab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.otab').forEach(function(x){x.classList.remove('on')}); t.classList.add('on');
+      oimg.src=t.dataset.img; ocap.textContent=t.dataset.cap;
+    });
+  });
+
+  /* ---- multi-step form ---- */
+  var form = document.getElementById('leadForm'), fsteps = form.querySelectorAll('.fstep'), bars = document.querySelectorAll('.progress i'), cur = 0;
+  function show(i){
+    fsteps.forEach(function(s,k){ s.classList.toggle('on', k===i); });
+    bars.forEach(function(b,k){ b.classList.toggle('done', k<=i); });
+    document.getElementById('stepLabel').textContent = 'Step '+(i+1)+' of 4';
+    document.getElementById('stepName').textContent = i<3 ? fsteps[i].dataset.name : 'Book your call';
+    cur = i;
+  }
+  function valid(stepEl){
+    var ok = true;
+    stepEl.querySelectorAll('.q[data-req]').forEach(function(q){
+      var t=q.dataset.req, good=true;
+      if (t==='check'||t==='radio') good = !!q.querySelector('input:checked');
+      else { var f=q.querySelector('.field'), v=f.value.trim(); good = t==='email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : v.length>1; }
+      q.classList.toggle('bad', !good); if(!good) ok=false;
+    });
+    if(!ok){ var b=stepEl.querySelector('.q.bad .field'); if(b) b.focus(); }
+    return ok;
+  }
+  form.addEventListener('change', function(e){ var q=e.target.closest('.q'); if(q) q.classList.remove('bad'); });
+  form.addEventListener('input', function(e){ var q=e.target.closest('.q'); if(q) q.classList.remove('bad'); });
+  form.querySelectorAll('[data-next]').forEach(function(b){ b.addEventListener('click', function(){ if(valid(fsteps[cur])){ show(cur+1); scrollCard(); } }); });
+  form.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click', function(){ show(cur-1); scrollCard(); }); });
+  function scrollCard(){ var c=document.getElementById('formCard'), r=c.getBoundingClientRect(); if(r.top<70) window.scrollTo({top:window.scrollY+r.top-90,behavior:'smooth'}); }
+  // "All of it" ticks everything
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!valid(fsteps[2])) return;
+    if(form.company_website.value) return; // bot trap
+    var fd = new FormData(form), lead = {};
+    fd.forEach(function(v,k){ if(k==='company_website') return; lead[k] = lead[k] ? lead[k]+', '+v : v; });
+    Object.assign(lead, utm, { page: location.href.split('?')[0], submitted_at: new Date().toISOString() });
+    var btn=document.getElementById('submitBtn'); btn.disabled=true; btn.innerHTML='Sending…';
+    var done = function(){ store('aiteam_lead', JSON.stringify({name:lead.name,email:lead.email})); track('Lead'); toBooking(lead); };
+    if (C.FORM_ENDPOINT) {
+      fetch(C.FORM_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(lead) })
+        .then(done, done);
+    } else { console.warn('FORM_ENDPOINT not set: lead not sent anywhere.', lead); setTimeout(done, 400); }
+  });
+
+  /* ---- booking step ---- */
+  function toBooking(lead){
+    form.style.display='none'; show(3);
+    var first = (lead.name||'').trim().split(' ')[0];
+    if(first) document.getElementById('bookHi').textContent = 'Thanks, '+first+'! Last step: pick a time.';
+    document.getElementById('booking').classList.add('on');
+    var box = document.getElementById('calBox'), url = (C.BOOKING_URL||'').trim();
+    if (!url) {
+      box.innerHTML = '<div class="cal-missing">📅 Your booking calendar shows here.<br><br>Add your Calendly or Google booking link to <code>BOOKING_URL</code> at the top of index.html.</div>';
+    } else {
+      var src = url;
+      if (/calendly\.com/.test(url)) {
+        var q = new URLSearchParams({ hide_gdpr_banner:'1', background_color:'0f1724', text_color:'f0f3f7', primary_color:'b9f27c' });
+        if (lead.name) q.set('name', lead.name); if (lead.email) q.set('email', lead.email);
+        if (lead.phone) q.set('location', lead.phone);
+        if (lead.utm_source) q.set('utm_source', lead.utm_source); if (lead.utm_campaign) q.set('utm_campaign', lead.utm_campaign);
+        src = url + (url.indexOf('?')>-1?'&':'?') + q.toString();
+      }
+      box.innerHTML = '<iframe title="Book a call with Glenn" src="'+src.replace(/"/g,'&quot;')+'" loading="lazy"></iframe>';
+      document.getElementById('calOpen').innerHTML = 'Calendar not loading? <a href="'+src.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">Open it in a new tab →</a>';
+    }
+    var c=document.getElementById('formCard'); window.scrollTo({top:window.scrollY+c.getBoundingClientRect().top-90,behavior:'smooth'});
+  }
+  window.addEventListener('message', function(e){
+    if (e.data && e.data.event === 'calendly.event_scheduled') {
+      track('Schedule');
+      document.getElementById('booking').classList.remove('on');
+      document.getElementById('confirmed').classList.add('on');
+      document.getElementById('stepName').textContent='Booked ✓';
+    }
+  });
+})();
+</script>
+</body>
+</html>
