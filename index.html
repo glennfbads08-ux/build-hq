@@ -126,6 +126,27 @@ section{padding:110px 0;position:relative}
 .chip .av{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-family:var(--display);color:#071006}
 .chip.c1{left:-92px;top:12%}.chip.c2{right:-84px;top:40%;animation-delay:-2s}.chip.c3{left:-70px;bottom:16%;animation-delay:-4s}
 @keyframes float{50%{transform:translateY(-10px)}}
+/* status cards sit beside the phone, never over the video */
+.hero .phone-stage{--cw:112px;--cg:12px;--pw:340px;max-width:calc(var(--pw) + 2*(var(--cw) + var(--cg)));padding:0 calc(var(--cw) + var(--cg))}
+.chips{position:absolute;inset:0;pointer-events:none}
+.chips .chip{position:absolute;width:var(--cw);flex-direction:column;align-items:flex-start;white-space:nowrap;gap:7px;padding:10px;font-size:13px;line-height:1.25}
+.chips .chip small{margin-top:2px}
+.chips .chip.c1{left:0;right:auto;top:12%;bottom:auto}
+.chips .chip.c2{right:0;left:auto;top:42%;bottom:auto}
+.chips .chip.c3{left:0;right:auto;top:68%;bottom:auto}
+@media(min-width:961px){.hero-grid{grid-template-columns:1fr 1fr;column-gap:32px}}
+@media(min-width:961px) and (max-width:1180px){.hero .phone-stage{--cw:108px;--cg:8px}.chips .chip{font-size:12px;padding:8px}}
+@media(max-width:960px){.hero .phone-stage{--cw:104px;--pw:320px}}
+@media(max-width:600px){
+  .hero .phone-stage{--cw:76px;--cg:5px;--pw:240px}
+  .chips .chip{padding:7px 6px;gap:5px;font-size:10.5px;border-radius:10px;align-items:center;text-align:center}
+  .chips .chip .av{width:22px;height:22px;font-size:11px;border-radius:7px}
+  .chips .chip small{display:none}
+  .live-tag{top:8px;left:8px;padding:3px 7px;font-size:7px;letter-spacing:.04em;gap:4px;white-space:nowrap}
+  .live-tag .dot{width:5px;height:5px}
+  .sound-btn{inset:auto 10px 12px 10px;padding:9px;font-size:13px;gap:7px;border-radius:11px}
+  .sound-btn .ring{width:22px;height:22px;font-size:9px}
+}
 @media(max-width:1180px){.chip.c1{left:-40px}.chip.c2{right:-36px}.chip.c3{left:-30px}}
 @media(max-width:960px){
   .hero-grid{grid-template-columns:1fr;grid-template-areas:"head" "phone" "body";row-gap:30px}
@@ -396,9 +417,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <button class="sound-btn" id="soundBtn" type="button"><span class="ring">▶</span>Tap to watch with sound</button>
         </div>
       </div>
-      <div class="chip c1"><span class="av" style="background:var(--purple)">✉</span><div>New lead · replied<small>Draft ready for you ✓</small></div></div>
-      <div class="chip c2"><span class="av" style="background:var(--green)">▶</span><div>Content · done<small>Edited + captioned ✓</small></div></div>
-      <div class="chip c3"><span class="av" style="background:var(--yellow)">✓</span><div>Ads report · ready<small>Waiting for your yes</small></div></div>
+      <div class="chips">
+        <div class="chip c1"><span class="av" style="background:var(--purple)">✉</span><div>Lead replied<small>Draft ready ✓</small></div></div>
+        <div class="chip c2"><span class="av" style="background:var(--green)">▶</span><div>Content done<small>Captioned ✓</small></div></div>
+        <div class="chip c3"><span class="av" style="background:var(--yellow)">✓</span><div>Report ready<small>Needs your yes</small></div></div>
+      </div>
     </div>
   </div>
 </section>
