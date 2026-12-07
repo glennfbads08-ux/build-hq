@@ -2,22 +2,233 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book a Free AI Automation Call | Build HQ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book Your Free Consultation | Build HQ</title>
 <meta name="description" content="Pick a time for a free 30-minute AI automation call with Build HQ.">
 <meta name="theme-color" content="#070b12">
-<meta property="og:title" content="Book a Free AI Automation Call | Build HQ">
+<meta property="og:title" content="Book Your Free Consultation | Build HQ">
 <meta property="og:description" content="Pick a time for a free 30-minute call. I'll show you what can be automated in your business.">
 <meta property="og:url" content="https://buildhqai.com/book">
 <link rel="canonical" href="https://buildhqai.com/book">
-<meta http-equiv="refresh" content="0; url=https://calendar.google.com/calendar/appointments/schedules/AcZssZ3rwLWOBDudn5wMlN2u5zlWbfRBBXfpcPsHdI4U9fxOH84OGo5D90N0zG80x3koMk8CHcgT74G6">
-<script>location.replace("https://calendar.google.com/calendar/appointments/schedules/AcZssZ3rwLWOBDudn5wMlN2u5zlWbfRBBXfpcPsHdI4U9fxOH84OGo5D90N0zG80x3koMk8CHcgT74G6");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#070b12;color:#f0f3f7;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
-a{color:#b9f27c}
+:root{--bg:#070b12;--panel:#0f1724;--panel2:#131d2c;--line:rgba(185,242,124,.2);--line2:rgba(240,243,247,.12);--text:#f0f3f7;--muted:#9aa6b8;--green:#b9f27c;--red:#ff9c9c;
+--display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;color:var(--text);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;background:radial-gradient(800px 500px at 85% -10%,rgba(169,139,255,.16),transparent 60%),radial-gradient(700px 450px at 0 5%,rgba(185,242,124,.1),transparent 60%),var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 13px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--text)}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--green),#4fd18b);display:grid;place-items:center;color:#071006;font:700 15px var(--display);letter-spacing:0}
+h1{font:700 clamp(30px,6vw,46px)/1.08 var(--display);letter-spacing:-.02em;margin:26px 0 10px}
+h1 span{color:var(--green)}
+.sub{color:var(--muted);max-width:560px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 24px;font-size:14px;color:var(--muted)}
+.facts span::before{content:"✓ ";color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:24px}
+h2{font:700 21px/1.25 var(--display)}
+.pick{display:grid;grid-template-columns:1.15fr 1fr;gap:28px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.nav{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-size:18px}
+.nav:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid b{font-size:12px;font-weight:600;color:var(--muted);padding:6px 0}
+.d{height:44px;border:0;border-radius:12px;background:none;color:#59657a}
+.d.open{background:rgba(185,242,124,.1);color:var(--text);font-weight:600}
+.d.open:hover{background:rgba(185,242,124,.22)}
+.d.on,.d.on:hover{background:var(--green);color:#071006}
+.d:disabled{cursor:default}
+.tz{font-size:14px;color:var(--muted);margin:4px 0 12px}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:330px;overflow:auto;padding:3px}
+.t{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+.t:hover{border-color:var(--green)}
+label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input,textarea{width:100%;padding:13px 14px;font-size:16px;border-radius:12px;border:1px solid var(--line2);background:var(--bg)}
+textarea{min-height:84px;resize:vertical}
+.trap{position:absolute;left:-9999px}
+.main{width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:var(--green);color:#081005;font-weight:700;font-size:17px}
+.main:disabled{opacity:.6;cursor:default}
+.back{border:0;background:none;color:var(--muted);padding:10px 0;margin:-8px 0 4px}
+.msg{color:var(--red);margin-top:14px;font-weight:500}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.center{text-align:center;padding:40px 10px}
+.tick{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--green);color:#071006;display:grid;place-items:center;font-size:32px}
+.when{font:700 20px/1.35 var(--display);color:var(--green);margin:14px 0}
+footer{margin-top:26px;font-size:14px;color:var(--muted)}
+@media(max-width:700px){.pick{grid-template-columns:1fr}.card{padding:18px 14px}.times{max-height:none}}
 </style>
 </head>
 <body>
-<p>Opening the booking calendar…<br>If nothing happens, <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3rwLWOBDudn5wMlN2u5zlWbfRBBXfpcPsHdI4U9fxOH84OGo5D90N0zG80x3koMk8CHcgT74G6">tap here to book your call</a>.</p>
+<div class="wrap">
+  <a class="brand" href="/"><i>B</i>Build HQ</a>
+  <h1>Book your <span>free consultation</span></h1>
+  <p class="sub">We'll look at your business together, and I'll show you what an AI team could take off your plate.</p>
+  <div class="facts"><span>30 minutes</span><span>Google Meet</span><span>No cost</span></div>
+
+  <main class="card" aria-live="polite">
+    <div id="vLoad" class="center">Loading open times…</div>
+
+    <div id="vPick" class="pick" hidden>
+      <div>
+        <div class="mhead"><button class="nav" id="prev" aria-label="Previous month">←</button><h2 id="month"></h2><button class="nav" id="next" aria-label="Next month">→</button></div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <div>
+        <h2 id="dayName"></h2>
+        <p class="tz" id="tz"></p>
+        <div class="times" id="times"></div>
+        <p class="msg" id="pickMsg" role="alert" hidden></p>
+      </div>
+    </div>
+
+    <form id="vForm" hidden novalidate>
+      <button type="button" class="back" id="back">← Change time</button>
+      <h2>Your details</h2>
+      <p class="when" id="chosen"></p>
+      <label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80">
+      <label for="email">Email <small>(your invite goes here)</small></label><input id="email" name="email" type="email" autocomplete="email" maxlength="120">
+      <label for="phone">Phone <small>(optional)</small></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+      <label for="business">What's your business? <small>(optional)</small></label><input id="business" name="business" autocomplete="organization" maxlength="120">
+      <label for="help">What task would you love to never do again? <small>(optional)</small></label><textarea id="help" name="help" maxlength="600"></textarea>
+      <div class="trap" aria-hidden="true"><input name="company_website" tabindex="-1" autocomplete="off"></div>
+      <p class="msg" id="formMsg" role="alert" hidden></p>
+      <button class="main" id="send">Book my free call</button>
+      <p class="note">Your details are used to set up and follow up on this call. <a href="/privacy.html">Privacy policy</a></p>
+    </form>
+
+    <div id="vDone" class="center" hidden>
+      <div class="tick">✓</div>
+      <h2 id="doneHi" tabindex="-1">You're booked!</h2>
+      <p class="when" id="doneWhen"></p>
+      <p>A Google Calendar invite with the Meet link is on its way to <b id="doneMail"></b>. Check spam if you don't see it.</p>
+    </div>
+
+    <div id="vFail" class="center" hidden>
+      <h2 id="failText">The calendar didn't load here.</h2>
+      <p style="margin-top:12px"><a id="failLink" target="_blank" rel="noopener">Book on Google Calendar instead →</a></p>
+    </div>
+  </main>
+  <noscript><p class="note"><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3rwLWOBDudn5wMlN2u5zlWbfRBBXfpcPsHdI4U9fxOH84OGo5D90N0zG80x3koMk8CHcgT74G6">Book on Google Calendar</a></p></noscript>
+  <footer>Build HQ · <a href="/">buildhqai.com</a></footer>
+</div>
+
+<script>
+(function(){
+  /* ===== SETTINGS ===== */
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyZs1dXtwO8juBMruGAppq3Zvf1scX6DKObBfqXkcraipZRVjVBnTurysi3N5abn8YF1w/exec";   // the /exec link of the "Build HQ Booking" Apps Script (see BOOKING-SETUP.md)
+  var PIXEL_ID = "940309375651227";
+  var GOOGLE_PAGE = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3rwLWOBDudn5wMlN2u5zlWbfRBBXfpcPsHdI4U9fxOH84OGo5D90N0zG80x3koMk8CHcgT74G6";
+
+  /* ===== Meta Pixel ===== */
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID); fbq('track','PageView'); fbq('track','ViewContent',{content_name:'Booking page'});
+
+  var $ = function(id){ return document.getElementById(id); };
+  var views = ['vLoad','vPick','vForm','vDone','vFail'];
+  function show(v){ views.forEach(function(x){ $(x).hidden = x!==v; }); }
+  function say(id,text){ $(id).textContent = text||''; $(id).hidden = !text; }
+  function fail(text){ $('failText').textContent = text; show('vFail'); }
+  $('failLink').href = GOOGLE_PAGE;
+
+  /* Times show in the visitor's own time zone. */
+  var tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
+  function key(d){ return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); }
+  function time(d){ return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+  function full(d){ return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'}); }
+
+  var days = {}, first, last, month, day, slot;
+
+  function request(opts){
+    var c = new AbortController(), t = setTimeout(function(){ c.abort(); }, 30000);
+    opts = opts || {}; opts.signal = c.signal;
+    return fetch(ENDPOINT + (opts.method ? '' : '?action=slots'), opts).then(function(r){ return r.json(); }).finally(function(){ clearTimeout(t); });
+  }
+
+  function load(message){
+    show('vLoad');
+    if(!ENDPOINT) return fail("The calendar didn't load here.");
+    request().then(function(r){
+      if(!r.ok) throw new Error(r.error);
+      var all = r.slots.map(function(s){ return new Date(s); });
+      if(!all.length) return fail('No open times right now.');
+      days = {};
+      all.forEach(function(d){ (days[key(d)] = days[key(d)] || []).push(d); });
+      first = all[0]; last = all[all.length-1];
+      if(!day || !days[key(day)]) day = first;
+      month = new Date(day.getFullYear(), day.getMonth(), 1);
+      draw(); say('pickMsg', message); show('vPick');
+    }).catch(function(){ fail("The calendar didn't load here."); });
+  }
+
+  function draw(){
+    $('month').textContent = month.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    $('prev').disabled = month <= first;
+    $('next').disabled = new Date(month.getFullYear(), month.getMonth()+1, 1) > last;
+    var g = $('grid'); g.textContent = '';
+    ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(function(n){ var b=document.createElement('b'); b.textContent=n; g.appendChild(b); });
+    for(var i=0;i<month.getDay();i++) g.appendChild(document.createElement('span'));
+    var count = new Date(month.getFullYear(), month.getMonth()+1, 0).getDate();
+    for(var n=1;n<=count;n++) (function(d){
+      var b = document.createElement('button'), open = !!days[key(d)], on = key(d)===key(day);
+      b.type='button'; b.textContent=d.getDate(); b.disabled=!open; b.className='d'+(open?' open':'')+(on?' on':'');
+      b.setAttribute('aria-label', d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})); b.setAttribute('aria-pressed', on);
+      b.onclick=function(){ day=d; say('pickMsg'); draw(); };
+      g.appendChild(b);
+    })(new Date(month.getFullYear(), month.getMonth(), n));
+
+    $('dayName').textContent = day.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    $('tz').textContent = 'Your time zone' + (tz ? ': '+tz.replace(/_/g,' ') : '');
+    var box = $('times'); box.textContent = '';
+    days[key(day)].forEach(function(d){
+      var b=document.createElement('button'); b.type='button'; b.className='t'; b.textContent=time(d);
+      b.onclick=function(){ slot=d; $('chosen').textContent=full(d); say('formMsg'); show('vForm'); $('name').focus(); };
+      box.appendChild(b);
+    });
+  }
+  $('prev').onclick=function(){ month=new Date(month.getFullYear(),month.getMonth()-1,1); draw(); };
+  $('next').onclick=function(){ month=new Date(month.getFullYear(),month.getMonth()+1,1); draw(); };
+  $('back').onclick=function(){ show('vPick'); };
+
+  /* Came from the main form? Fill in what we already know. */
+  try{ var known = JSON.parse(localStorage.getItem('aiteam_lead')||'{}'); $('name').value=known.name||''; $('email').value=known.email||''; }catch(e){}
+
+  var q = new URLSearchParams(location.search);
+  $('vForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name=$('name').value.trim(), email=$('email').value.trim();
+    if(name.length<2){ say('formMsg','Please add your name.'); return $('name').focus(); }
+    if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)){ say('formMsg','Please check your email address.'); return $('email').focus(); }
+    say('formMsg');
+    var body = new URLSearchParams(new FormData(e.target)); body.set('start', slot.toISOString());
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){ if(q.get(k)) body.set(k,q.get(k)); });
+    var btn=$('send'); btn.disabled=true; btn.textContent='Booking…';
+    request({method:'POST', body:body}).then(function(r){
+      if(r.ok){
+        /* Only here: the call is really in the calendar. The event id stops double counting. */
+        fbq('track','Schedule',{content_name:'Free consultation'},{eventID:r.id});
+        $('doneHi').textContent = "You're booked, "+name.split(/\s+/)[0]+'!';
+        $('doneWhen').textContent = full(new Date(r.start)); $('doneMail').textContent = email;
+        show('vDone'); $('doneHi').focus(); window.scrollTo({top:0,behavior:'smooth'});
+      }
+      else if(r.error==='taken') load('Sorry, that time was just taken. Please pick another one.');
+      else if(r.error==='already') say('formMsg','You already have a call booked with this email. Check your calendar invite to change it.');
+      else if(r.error==='invalid') say('formMsg','Please check your name and email.');
+      else if(r.error==='full') fail("Today's online bookings are full.");
+      else say('formMsg','Something went wrong. Please try again.');
+    }).catch(function(){
+      say('formMsg',"We couldn't confirm your booking. Please tap the button again. You won't be booked twice.");
+    }).finally(function(){ btn.disabled=false; btn.textContent='Book my free call'; });
+  });
+
+  load();
+})();
+</script>
 </body>
 </html>
